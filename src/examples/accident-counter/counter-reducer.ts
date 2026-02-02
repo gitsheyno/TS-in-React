@@ -1,35 +1,45 @@
-const initialState = {
+export const initialState = {
   count: 0,
-  draftCount: 0,
 };
 
+type Action = {
+  type: string;
+  payload?: unknown;
+};
+
+interface IncrementAction extends Action {
+  type: 'increment';
+}
+
+interface DecrementAction extends Action {
+  type: 'decrement';
+}
+
+interface SetCountAction extends Action {
+  type: 'set-count';
+  payload: number;
+}
+
+export type CounterAction = IncrementAction | DecrementAction | SetCountAction;
+
 // Improvement: Define a proper Action type instead of using 'any'.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const counterReducer = (state = initialState, action: any) => {
+export const counterReducer = (state = initialState, action: CounterAction): { count: number } => {
   console.log({ action });
-  const { count, draftCount } = state;
+  const { count } = state;
 
   if (action.type === 'increment') {
     const newCount = count + 1;
-    return { count: newCount, draftCount: newCount };
+    return { count: newCount };
   }
 
   if (action.type === 'decrement') {
     const newCount = count - 1;
-    return { count: newCount, draftCount: newCount };
+    return { count: newCount };
   }
 
-  if (action.type === 'reset') {
-    return { count: 0, draftCount: 0 };
-  }
-
-  if (action.type === 'updateDraftCount') {
-    console.log('updateDraftCount');
-    return { count, draftCount: action.payload };
-  }
-
-  if (action.type === 'updateCountFromDraft') {
-    return { count: Number(draftCount), draftCount };
+  if (action.type === 'set-count') {
+    const newCount = action.payload;
+    return { count: newCount };
   }
 
   return state;
