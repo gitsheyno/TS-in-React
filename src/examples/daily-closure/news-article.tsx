@@ -1,5 +1,5 @@
 import { Card } from '$/common/components/card';
-import { use, useEffect, useState } from 'react';
+import { use } from 'react';
 import { currentDate } from './utilities';
 // import type { Post } from './types';
 import z from 'zod';
@@ -19,8 +19,6 @@ const PostSchema = z.object({
 //   title: z.string(),
 //   body: z.string(),
 // }) satisfies z.ZodType<Post>;
-
-type Post = z.infer<typeof PostSchema>;
 
 // function isPost(value: unknown): value is Post {
 //   return PostSchema.safeParse(value).success;
