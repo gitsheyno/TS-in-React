@@ -8,9 +8,11 @@
  * React.ReactChild[];
  */
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type BoxProps = { children: any }; /* 👈 Get rid of this! 👆 */
+// import type { PropsWithChildren } from 'react';
 
+// type BoxProps = PropsWithChildren;
+// type BoxProps = { children: React.ReactNode };
+type BoxProps = { widht?: string; height?: string; children: React.ReactNode };
 const Box = ({ children }: BoxProps) => {
   return (
     <section className="m-4" style={{ padding: '1em', border: '5px solid purple' }}>
