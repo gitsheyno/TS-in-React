@@ -1,5 +1,5 @@
 import { Card } from '$/common/components/card';
-import { useReducer, useState, type ActionDispatch, type ComponentPropsWithoutRef } from 'react';
+import { useReducer, useState, type ActionDispatch } from 'react';
 import { Button } from './button';
 import { counterReducer, initialState, type CounterAction } from './counter-reducer';
 
