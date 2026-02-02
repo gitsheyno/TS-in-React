@@ -1,10 +1,9 @@
 import { Card } from '$/common/components/card';
-import { useState } from 'react';
+import { useState, type ComponentPropsWithoutRef } from 'react';
 import { Button } from './button';
 
 export const Counter = () => {
   const [count, setCount] = useState(0);
-  const [inputValue, setInputValue] = useState(0);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -17,11 +16,7 @@ export const Counter = () => {
       <h1>Days Since the Last Accident</h1>
       <p className="text-6xl">{count}</p>
       <CounterControlls setCount={setCount} />
-      <FormControlls
-        handleSubmit={handleSubmit}
-        inputValue={inputValue}
-        setInputValue={setInputValue}
-      />
+      <FormControlls onSubmit={handleSubmit} />
     </Card>
   );
 };
@@ -34,22 +29,22 @@ type CounterControllsProps = {
 const CounterControlls = ({ setCount }: CounterControllsProps) => {
   return (
     <div className="flex gap-2">
-      <button onClick={() => setCount((previous) => previous - 1)}>➖ Decrement</button>
-      <button onClick={() => setCount(0)}>🔁 Reset</button>
-      <button onClick={() => setCount((previous) => previous + 1)}>➕ Increment</button>
+      <Button onClick={() => setCount((previous) => previous - 1)}>➖ Decrement</Button>
+      <Button onClick={() => setCount(0)}>🔁 Reset</Button>
+      <Button onClick={() => setCount((previous) => previous + 1)}>➕ Increment</Button>
     </div>
   );
 };
 
-type FormControllsProps = {
-  handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
-  inputValue: number;
-  setInputValue: React.Dispatch<React.SetStateAction<number>>;
-};
+interface FormControllsProps extends ComponentPropsWithoutRef<'form'> {
+  layout?: 'horizontal' | 'vertical';
+}
 
-const FormControlls = ({ handleSubmit, inputValue, setInputValue }: FormControllsProps) => {
+const FormControlls = ({ onSubmit }: FormControllsProps) => {
+  const [inputValue, setInputValue] = useState(0);
+
   return (
-    <form className="flex items-center gap-2" onSubmit={handleSubmit}>
+    <form className="flex items-center gap-2" onSubmit={onSubmit}>
       <input
         className="ring-primary-600 focus:border-primary-800 rounded border border-slate-500 px-4 py-2 outline-none focus:ring-2"
         type="number"
